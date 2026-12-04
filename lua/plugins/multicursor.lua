@@ -10,7 +10,6 @@ return {
 
             -- Add cursors on adjacent lines.
             map({ "n", "x" }, "<leader>m<Up>", function() mc.lineAddCursor(-1) end, { desc = "MC: Add cursor above" })
-
             map({ "n", "x" }, "<leader>m<Down>", function() mc.lineAddCursor(1) end, { desc = "MC: Add cursor below" })
 
             -- Add cursors at matching occurrences.
@@ -38,20 +37,35 @@ return {
             map("x", "A", mc.appendVisual)
 
             -- Mouse support.
-            map("n", "<C-LeftMouse>", mc.handleMouse)
-            map("n", "<C-LeftDrag>", mc.handleMouseDrag)
-            map("n", "<C-LeftRelease>", mc.handleMouseRelease)
+            map("n", "<leader>m<LeftMouse>", mc.handleMouse)
+            map("n", "<leader>m<LeftDrag>", mc.handleMouseDrag)
+            map("n", "<leader>m<LeftRelease>", mc.handleMouseRelease)
 
             -- Keymaps active only when multiple cursors exist.
             mc.addKeymapLayer(function(layerSet)
-                -- Switch the primary cursor.
+                -- Navigate between primary cursors.
                 layerSet({ "n", "x" }, "<leader><Left>", mc.prevCursor)
                 layerSet({ "n", "x" }, "<leader><Right>", mc.nextCursor)
 
-                -- Delete the primary cursor.
-                layerSet({ "n", "x" }, "<leader>mx", mc.deleteCursor)
+                -- Continue adding / skipping matching cursors.
+                layerSet({ "n", "x" }, "n", function() mc.matchAddCursor(1) end)
+                layerSet({ "n", "x" }, "N", function() mc.matchAddCursor(-1) end)
+                layerSet({ "n", "x" }, "s", function() mc.matchSkipCursor(1) end)
+                layerSet({ "n", "x" }, "S", function() mc.matchSkipCursor(-1) end)
 
-                -- Clear all cursors, or re-enable disabled cursors.
+                -- Continue adding cursors on adjacent lines.
+                layerSet({ "n", "x" }, "<Up>", function() mc.lineAddCursor(-1) end)
+                layerSet({ "n", "x" }, "<Down>", function() mc.lineAddCursor(1) end)
+
+                -- Toggle / delete cursor.
+                layerSet({ "n", "x" }, "t", mc.toggleCursor)
+                layerSet({ "n", "x" }, "T", mc.deleteCursor)
+
+                -- Mouse support.
+                map("n", "<C-LeftMouse>", mc.handleMouse)
+                map("n", "<C-LeftDrag>", mc.handleMouseDrag)
+                map("n", "<C-LeftRelease>", mc.handleMouseRelease)
+
                 layerSet("n", "<Esc>", function()
                     if not mc.cursorsEnabled() then
                         mc.enableCursors()
