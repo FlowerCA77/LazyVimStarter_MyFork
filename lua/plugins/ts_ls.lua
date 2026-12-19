@@ -11,19 +11,19 @@ return {
                         javascript = {
                             inlayHints = {
                                 includeInlayParameterNameHints = "literals",
-                                includeInlayFunctionParameterTypeHints = true,
-                                includeInlayVariableTypeHints = true,
-                                includeInlayPropertyDeclarationTypeHints = true,
-                                includeInlayFunctionLikeReturnTypeHints = true,
+                                includeInlayFunctionParameterTypeHints = false,
+                                includeInlayVariableTypeHints = false,
+                                includeInlayPropertyDeclarationTypeHints = false,
+                                includeInlayFunctionLikeReturnTypeHints = false,
                             },
                         },
                         typescript = {
                             inlayHints = {
                                 includeInlayParameterNameHints = "literals",
-                                includeInlayFunctionParameterTypeHints = true,
-                                includeInlayVariableTypeHints = true,
-                                includeInlayPropertyDeclarationTypeHints = true,
-                                includeInlayFunctionLikeReturnTypeHints = true,
+                                includeInlayFunctionParameterTypeHints = false,
+                                includeInlayVariableTypeHints = false,
+                                includeInlayPropertyDeclarationTypeHints = false,
+                                includeInlayFunctionLikeReturnTypeHints = false,
                             },
                         },
                     },
