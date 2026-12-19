@@ -44,6 +44,17 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function() vim.o.commentstring = "#%s" end,
 })
 
+-- Let *.ASM files be MASM
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+    pattern = "*.ASM",
+    callback = function(args)
+        if vim.bo[args.buf].filetype == "" then
+            vim.bo[args.buf].filetype = "masm"
+        end
+        vim.lsp.enable("asm_lsp")
+    end,
+})
+
 -- Jupytext fast preview
 vim.api.nvim_create_autocmd("BufReadCmd", {
     pattern = "*.ipynb",
